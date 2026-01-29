@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIRE - Panel de Control</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>NOIRE</h1>
+            <p>SISTEMA DE GESTIÓN DE ACCESO</p>
+        </header>
+
+        <div class="nav-tabs">
+            <button id="btn-reg" onclick="abrirTab('registro')">REGISTRAR</button>
+            <button id="btn-list" onclick="abrirTab('lista')">BUSCAR / LISTA</button>
+        </div>
+
+        <div id="vista-registro" class="tab-content">
+            <div class="form-card">
+                <label>Nombre del Invitado</label>
+                <input type="text" id="nombre" placeholder="Ej: Juan Pérez">
+                
+                <label>DNI (Identificación)</label>
+                <input type="text" id="dni" placeholder="Sin puntos ni espacios">
+                
+                <label>Tipo de Entrada</label>
+                <select id="tipo">
+                    <option value="ANTICIPADA">ANTICIPADA</option>
+                    <option value="VIP">VIP</option>
+                    <option value="FREE">FREE</option>
+                </select>
+                
+                <button class="btn-save" onclick="guardarInvitado()">GUARDAR EN LISTA</button>
+            </div>
+        </div>
+
+        <div id="vista-lista" class="tab-content" style="display:none;">
+            <input type="text" id="buscador" placeholder="🔍 Buscar por nombre o DNI..." onkeyup="buscarInvitado()">
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Invitado</th>
+                            <th>DNI</th>
+                            <th style="text-align: right;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla">
+                        </tbody>
+                </table>
+            </div>
+            <button class="btn-borrar-todo" onclick="resetearLista()">Limpiar toda la lista</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
